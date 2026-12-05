@@ -1,15 +1,13 @@
 import { pageMetadata } from '@/lib/site-seo';
-import type { Metadata } from 'next';
-import ServicePage from '../public/service-page';
+import ServicePage, { type ServiceContent } from '../public/service-page';
 import { loadSitePhotos } from '@/lib/site-photos-server';
 export const metadata = pageMetadata('/our-studio');
 // Photos are chosen in the Studio; saving there refreshes this page straight away.
 export const revalidate = 300;
-const content = {
+const content: ServiceContent = {
   "title": "Meet Jade, your Southampton & New Forest florist.",
   "label": "INSIDE BRAMBLE & PETAL",
-  "intro": "Our Southampton studio is a place for conversations, seasonal flowers and careful making. Jade brings your ideas together, from the first inspiration to the final arrangement.",
-  "occasion": "Other",
+  "description": ["Our Southampton studio is a place for conversations, seasonal flowers and careful making. Jade brings your ideas together, from the first inspiration to the final arrangement."],
   "closing": "Come with an idea. We’ll grow it together.",
   "sections": [
     {

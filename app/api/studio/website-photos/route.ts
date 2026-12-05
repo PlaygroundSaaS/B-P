@@ -100,7 +100,10 @@ export async function PUT(request: Request) {
     if (saved.error?.code === '23505') return json({ error: CONFLICT }, 409);
     if (saved.error) throw saved.error;
     if (!saved.data?.length) return json({ error: CONFLICT }, 409);
-    revalidatePath(SITE_GALLERIES[key].href.split('#')[0] || '/');
+    const page = SITE_GALLERIES[key].href.split('#')[0] || '/';
+    revalidatePath(page);
+    // Until Jade saves the Gallery it shows every photo on the website, so it refreshes too.
+    if (page !== '/gallery') revalidatePath('/gallery');
     await removeUnusedPhotos(db, stored).catch(() => undefined);
     return json({ saved: true, photos, updatedAt: saved.data[0].updated_at });
   } catch (error) {
