@@ -11,6 +11,18 @@
   margin: auto;
 }
 
+.masonry {
+  columns: 4 240px;
+  column-gap: 14px;
+  max-width: 1440px;
+  margin: auto;
+}
+
+.masonry .photo {
+  break-inside: avoid;
+  margin-bottom: 14px;
+}
+
 .photo {
   min-width: 0;
   margin: 0;
@@ -33,6 +45,8 @@
 }
 
 @media (max-width: 600px) {
+  .masonry { columns: 2; column-gap: 8px; }
+  .masonry .photo { margin-bottom: 8px; }
   .section { padding: 72px 24px; }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }

@@ -3,7 +3,7 @@ import sys,json,urllib.request,urllib.error,concurrent.futures
 from html.parser import HTMLParser
 BASE=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:3106'
 CANON='https://www.bramblesandpetals.co.uk'
-paths=['/','/weddings','/funerals','/corporate','/flowers','/our-studio','/client-studio','/contact','/privacy']
+paths=['/','/about','/gallery','/weddings','/funerals','/corporate','/flowers','/our-studio','/client-studio','/contact','/privacy']
 class Page(HTMLParser):
  def __init__(self):super().__init__();self.meta={};self.links=[];self.h1=0;self.title='';self.in_title=False;self.in_json=False;self.json='';self.schemas=[];self.images=[]
  def handle_starttag(self,tag,attrs):

@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createStudioDatabaseClient, STUDIO_WORKSPACE } from '@/lib/studio-database';
-import { defaultPhotos, GALLERY_KEYS, storedGalleryPhotos, type GalleryKey, type SectionPhotos } from '@/lib/site-photos';
+import { defaultPhotos, everyPhoto, GALLERY_KEYS, storedGalleryPhotos, type GalleryKey, type SectionPhotos } from '@/lib/site-photos';
 
 // Server only. Uploaded website photos sit in the private studio-assets bucket
 // under their own folder, apart from client and invoice files.
@@ -18,7 +18,9 @@ export async function readGalleries(db: SupabaseClient): Promise<Record<GalleryK
   const galleries = {} as Record<GalleryKey, SavedGallery>;
   for (const key of GALLERY_KEYS) {
     const row = data?.find(item => item.gallery === key);
-    galleries[key] = row ? { photos: storedGalleryPhotos(key, row.photos), updatedAt: row.updated_at } : { photos: defaultPhotos(key), updatedAt: null };
+    if (row) galleries[key] = { photos: storedGalleryPhotos(key, row.photos), updatedAt: row.updated_at };
+    // The Gallery page shows every photo on the website until Jade saves her own selection.
+    else galleries[key] = { photos: key === 'gallery' ? everyPhoto((data ?? []).map(item => item.photos)) : defaultPhotos(key), updatedAt: null };
   }
   return galleries;
 }

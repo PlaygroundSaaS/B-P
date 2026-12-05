@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState, type FocusEvent } from 'react';
 import Image from 'next/image';
 import ClampedText from './clamped-text';
 import Dialog from '../dialog';
@@ -20,8 +20,16 @@ function ReviewCard({review}:{review:Review}){
  if(!review.highlight)return <figure>{stars}<ClampedText text={review.review_text} lines={6}/><ReviewPhotos review={review}/>{caption}</figure>;
  return <figure className="has-highlight">{stars}<blockquote className="public-review-highlight">“{review.highlight}”</blockquote><div className="public-review-full" id={fullId} hidden={!open}>{review.review_text}</div><button type="button" className="public-review-toggle" aria-expanded={open} aria-controls={fullId} onClick={()=>setOpen(!open)}>{open?'Show less':'Read full review'}</button><ReviewPhotos review={review}/>{caption}</figure>;
 }
+// The section shows the start of the reviews, fading out, with a drop-down to see them all.
 export default function ClientReviews({initialReviews=[]}:{initialReviews?:Review[]}){
- const [reviews,setReviews]=useState<Review[]>(initialReviews);const [status,setStatus]=useState(initialReviews.length?'ready':'loading');const [shown,setShown]=useState(6);
+ const [reviews,setReviews]=useState<Review[]>(initialReviews);const [status,setStatus]=useState(initialReviews.length?'ready':'loading');
+ const [expanded,setExpanded]=useState(false),[overflows,setOverflows]=useState(false),listId=useId(),list=useRef<HTMLDivElement>(null),section=useRef<HTMLElement>(null);
  useEffect(()=>{const controller=new AbortController();fetch('/api/reviews',{signal:controller.signal,cache:'no-store'}).then(async response=>{if(!response.ok)throw new Error();const data=await response.json();setReviews(data.reviews);setStatus('ready');}).catch(()=>{if(!controller.signal.aborted&&!initialReviews.length)setStatus('error');});return()=>controller.abort();},[]);
- return <section className="public-reviews public-wrap" id="reviews"><p className="public-kicker">FROM OUR CLIENTS</p><h2>In their own words.</h2>{reviews.length?<><div className="public-review-grid">{reviews.slice(0,shown).map(review=><ReviewCard key={review.id} review={review}/>)}</div>{shown<reviews.length&&<button className="public-button" onClick={()=>setShown(shown+6)}>Read more reviews</button>}</>:<p className="public-copy">{status==='loading'?'Loading client reviews…':status==='error'?'Client reviews are temporarily unavailable.': 'A space for experiences shared by our clients. If we’ve created flowers for you, ask the studio for your personal review invitation.'}</p>}</section>;
+ // Only fade and offer "see more" when the reviews are taller than the preview.
+ useEffect(()=>{const element=list.current;if(!element||expanded)return;const measure=()=>setOverflows(element.scrollHeight>element.clientHeight+1);measure();const observer=new ResizeObserver(measure);observer.observe(element);return()=>observer.disconnect();},[reviews,expanded]);
+ // Someone moving through the page with the keyboard opens the reviews rather than tabbing into hidden ones.
+ const reveal=(event:FocusEvent<HTMLDivElement>)=>{if(!expanded&&overflows&&event.target instanceof HTMLElement&&event.target.matches(':focus-visible'))setExpanded(true);};
+ const toggle=()=>{if(expanded&&section.current&&section.current.getBoundingClientRect().top<0)section.current.scrollIntoView({block:'start'});setExpanded(!expanded);};
+ const collapsed=!expanded&&overflows;
+ return <section ref={section} className="public-reviews public-wrap" id="reviews"><p className="public-kicker">FROM OUR CLIENTS</p><h2>In their own words.</h2>{reviews.length?<><div ref={list} id={listId} onFocus={reveal} className={`public-review-grid${expanded?'':' is-preview'}${collapsed?' is-faded':''}`}>{reviews.map(review=><ReviewCard key={review.id} review={review}/>)}</div>{(overflows||expanded)&&<button type="button" className="public-reviews-more" aria-expanded={expanded} aria-controls={listId} onClick={toggle}>{expanded?'Show fewer reviews':'See more reviews'}<span aria-hidden="true">⌄</span></button>}</>:<p className="public-copy">{status==='loading'?'Loading client reviews…':status==='error'?'Client reviews are temporarily unavailable.': 'A space for experiences shared by our clients. If we’ve created flowers for you, ask the studio for your personal review invitation.'}</p>}</section>;
 }

@@ -40,6 +40,21 @@ const p = {
   handTied: photo('/assets/studio-work-2.jpg', 936, 1280, 'A hand-tied white bouquet with green eucalyptus'),
   workbench: photo('/assets/studio-work-4.jpg', 960, 1280, 'Pale yellow and lilac flowers gathered on the studio workbench'),
   consultations: photo('/assets/studio-consultations.jpg', 1280, 960, 'The wooden Bramble & Petal consultation studio'),
+  // More of the studio's own work, shown in the Gallery.
+  blushBouquet: photo('/assets/bouquet-01.jpg', 881, 1000, 'A florist holding a tall blush pink and white bouquet'),
+  lilacBouquet: photo('/assets/bouquet-02.jpg', 775, 1000, 'A lilac, cream and green bouquet wrapped in kraft paper'),
+  autumnBouquet: photo('/assets/bouquet-03.jpg', 884, 1000, 'An autumn bouquet of orange, red and burgundy flowers wrapped in kraft paper'),
+  ribbonBouquet: photo('/assets/bouquet-05.jpg', 770, 1000, 'A bright bouquet of red and orange flowers tied with a tartan ribbon'),
+  giftBoxes: photo('/assets/bouquet-06.jpg', 1000, 920, 'Flower gift boxes and wrapped bouquets ready to go out'),
+  peonyBouquet: photo('/assets/bouquet-07.jpg', 820, 1000, 'A pink peony bouquet in kraft paper in front of buckets of flowers'),
+  giftWrapped: photo('/assets/bouquet-08.jpg', 816, 1000, 'A tall white gift-wrapped arrangement finished with a pink bow'),
+  roseBouquet: photo('/assets/bouquet-09.jpg', 898, 1000, 'A bouquet of cream and yellow roses with daisies and gypsophila'),
+  lilyBouquet: photo('/assets/bouquet-10.jpg', 916, 1000, 'A white lily bouquet with gypsophila wrapped in kraft paper'),
+  redRoses: photo('/assets/studio-work-1.jpg', 740, 1280, 'A basket of red roses on the grass'),
+  tulips: photo('/assets/studio-work-3.jpg', 960, 1280, 'Pink and white tulips in the studio'),
+  gerberas: photo('/assets/studio-work-5.jpg', 960, 1280, 'A colourful arrangement of pink gerberas, daisies and garden flowers'),
+  gerberaBouquet: photo('/assets/studio-work-6.jpg', 832, 1280, 'A pink gerbera and daisy bouquet on the studio table'),
+  sympathyMaking: photo('/assets/sympathy-making.jpg', 960, 1280, 'Florists making white funeral flowers on the studio floor'),
 };
 
 // A service page: the photo at the top, then one spot beside each of its
@@ -53,9 +68,9 @@ const pageSpots = (top: SitePhoto | null, sections: [string, SitePhoto | null][]
 const PAGE_WHERE = 'The photo at the top, and one beside each section further down. Remove a section photo and that section shows text only.';
 
 export const SITE_GALLERIES = {
-  'home-banner': { page: 'Homepage', kind: 'spots', title: 'Top banner', where: 'The large photo at the top of the homepage.', tip: 'A wide (landscape) photo works best here.', href: '/', alt: WEDDING_ALT, spots: [{ name: 'Banner', photo: p.hero }] },
-  'home-welcome': { page: 'Homepage', kind: 'spots', title: 'Welcome', where: 'Beside “Thoughtful flowers, for every occasion.”', href: '/#about', alt: DEFAULT_PHOTO_ALT, spots: [{ name: 'Welcome photo', photo: p.pedestal }] },
-  'home-services': { page: 'Homepage', kind: 'spots', title: 'Service cards', where: 'The cards linking to Weddings, Funerals and Everyday flowers. The Corporate card has no photo.', href: '/#services', alt: DEFAULT_PHOTO_ALT, spots: [
+  'home-banner': { page: 'Homepage', kind: 'spots', title: 'Top banner', where: 'The large photo at the top of the homepage, behind “Bramble & Petal”.', tip: 'A wide (landscape) photo works best here.', href: '/', alt: WEDDING_ALT, spots: [{ name: 'Banner', photo: p.hero }] },
+  'home-welcome': { page: 'Homepage', kind: 'spots', title: 'Welcome', where: 'Beside “Thoughtful flowers for every occasion.”', href: '/#about', alt: DEFAULT_PHOTO_ALT, spots: [{ name: 'Welcome photo', photo: p.pedestal }] },
+  'home-services': { page: 'Homepage', kind: 'spots', title: 'Service cards', where: 'The cards under “Flowers for all life’s moments.” linking to Weddings, Funerals and Everyday flowers. The Corporate card has no photo.', href: '/#services', alt: DEFAULT_PHOTO_ALT, spots: [
     { name: 'Weddings card', photo: p.bridalParty, position: '50% 66%' },
     { name: 'Funerals card', photo: p.spray },
     { name: 'Everyday flowers card', photo: p.handTied },
@@ -65,18 +80,22 @@ export const SITE_GALLERIES = {
     { name: 'Top right', photo: p.sunlit },
     { name: 'Small framed photo', photo: p.flowerGirl },
   ] },
-  'home-studio': { page: 'Homepage', kind: 'spots', title: 'Inside our studio', where: 'The two photos beside “From our hands, to your moments.”', href: '/#studio', alt: DEFAULT_PHOTO_ALT, spots: [
-    { name: 'Large photo', photo: p.creating },
-    { name: 'Small framed photo', photo: p.arriving },
+  'home-studio': { page: 'Homepage', kind: 'spots', title: 'Meet the florists & studio', where: 'The two overlapping photos beside “From our hands, to your moments.” Their captions stay the same whichever photo you choose.', href: '/#studio', alt: DEFAULT_PHOTO_ALT, spots: [
+    { name: 'Inside our studio (a photo of the studio)', photo: p.consultations },
+    { name: 'Meet the florists (a photo of you)', photo: p.arriving },
   ] },
-  'home-remembrance': { page: 'Homepage', kind: 'spots', title: 'Flowers in remembrance', where: 'Beside “Flowers created with care.”', href: '/#sympathy', alt: FUNERAL_ALT, spots: [{ name: 'Remembrance photo', photo: p.tribute }] },
-  home: { page: 'Homepage', kind: 'gallery', title: 'A closer look', where: 'The row of photos under “Nature, beautifully considered.” near the bottom.', href: '/#work', alt: DEFAULT_PHOTO_ALT, max: 8, defaults: [p.workbench, p.pedestal, p.consultations] },
+  'about-page': { page: 'About', kind: 'spots', title: 'Page photo', where: 'The photo beside “Our story”, on the page the homepage “About Bramble & Petal” button opens.', href: '/about', alt: DEFAULT_PHOTO_ALT, spots: [{ name: 'Beside “Our story”', photo: p.arriving, empty: 'Your story shows on its own.' }] },
+  gallery: { page: 'Gallery', kind: 'gallery', title: 'Gallery', where: 'Every photo on the Gallery page, which the homepage “Discover our work” button opens. Visitors can tap a photo to see it larger. Until you save this, it shows every photo on the website.', href: '/gallery', alt: DEFAULT_PHOTO_ALT, max: 80,
+    defaults: [p.celebration, p.bridalParty, p.flowerGirl, p.pedestal, p.sunlit, p.creating, p.arriving, p.wedding02, p.wedding03, p.wedding04, p.wedding05, p.wedding07, p.wedding09, p.hero,
+      p.spray, p.tribute, p.sympathyMaking,
+      p.blushBouquet, p.lilacBouquet, p.autumnBouquet, p.ribbonBouquet, p.peonyBouquet, p.roseBouquet, p.lilyBouquet, p.giftWrapped, p.giftBoxes, p.handTied, p.gerberaBouquet, p.gerberas, p.tulips, p.redRoses,
+      p.workbench, p.consultations] },
   'weddings-page': { page: 'Weddings', kind: 'spots', title: 'Page photos', where: PAGE_WHERE, href: '/weddings', alt: WEDDING_ALT, spots: pageSpots(p.bridalParty, [['The flowers you carry.', p.flowerGirl], ['A sense of occasion.', p.pedestal], ['From ceremony to celebration.', null]]) },
   weddings: { page: 'Weddings', kind: 'gallery', title: 'Gallery', where: 'The “A closer look at our work” gallery. Visitors can tap a photo to see it larger.', href: '/weddings#wedding-gallery', alt: WEDDING_ALT, max: 40,
     defaults: [p.celebration, p.bridalParty, p.flowerGirl, p.pedestal, p.sunlit, p.creating, p.arriving, p.wedding02, p.wedding03, p.wedding04, p.wedding05, p.wedding07, p.wedding09] },
   'funerals-page': { page: 'Funerals', kind: 'spots', title: 'Page photos', where: PAGE_WHERE, href: '/funerals', alt: FUNERAL_ALT, spots: pageSpots(p.spray, [['Something meaningful.', p.tribute], ['The right shape and scale.', null], ['The details, taken care of.', null]]) },
   'flowers-page': { page: 'Everyday flowers', kind: 'spots', title: 'Page photos', where: PAGE_WHERE, href: '/flowers', alt: DEFAULT_PHOTO_ALT, spots: pageSpots(p.handTied, [['Made for the person.', null], ['Something to look forward to.', null], ['Collection or delivery.', null]]) },
-  'corporate-page': { page: 'Corporate', kind: 'spots', title: 'Page photos', where: 'The top of the page shows the green B & P panel until you add a photo. You can also add one beside each section.', href: '/corporate', alt: 'Corporate and event flowers by Bramble & Petal, florist in Southampton and the New Forest', spots: pageSpots(null, [['A fresh welcome.', null], ['A gathering, considered.', null], ['Flowers on your schedule.', null]]) },
+  'corporate-page': { page: 'Corporate', kind: 'spots', title: 'Page photos', where: 'The top of the page shows the green B & P panel until you add a photo. You can also add one beside each step of “The process”.', href: '/corporate', alt: 'Corporate and event flowers by Bramble & Petal, florist in Southampton and the New Forest', spots: pageSpots(null, [['Let’s start with a conversation.', null], ['Let’s bring your vision to life.', null], ['A little something to look forward to.', null], ['Growing together.', null]]) },
   'our-studio-page': { page: 'Our studio', kind: 'spots', title: 'Page photos', where: PAGE_WHERE, href: '/our-studio', alt: DEFAULT_PHOTO_ALT, spots: pageSpots(p.creating, [['First, a conversation.', p.consultations], ['Chosen with the season.', p.workbench], ['Made with attention.', null]]) },
   'client-studio-page': { page: 'Client Studio', kind: 'spots', title: 'Page photos', where: 'The photo at the top of the Client Studio page.', href: '/client-studio', alt: DEFAULT_PHOTO_ALT, spots: [{ name: 'Top of the page', photo: p.pedestal }] },
 } satisfies Record<string, GalleryDefinition>;
@@ -148,13 +167,18 @@ export function storedGalleryPhotos(key: GalleryKey, value: unknown): SectionPho
   return section.spots.map((spot, index) => value[index] === null && spot.empty ? null : read(value[index]) ?? spot.photo);
 }
 
-// The homepage strip shows rows of four on desktop and pairs on phones; a
-// shorter last row stretches its photos to fill the width (see public-site.css).
-export function stripPhotoSizes(index: number, count: number) {
-  const row = Math.floor(index / 4), lastRow = Math.floor((count - 1) / 4);
-  const perRow = row < lastRow ? 4 : count - lastRow * 4;
-  const phone = count % 2 === 1 && index === count - 1 ? 100 : 50;
-  return `(max-width: 700px) ${phone}vw, ${Math.ceil(100 / perRow)}vw`;
+/**
+ * The Gallery page before Jade first saves it: every photo on the website,
+ * meaning the built-in ones and every photo she has uploaded and saved in any
+ * section (`saved` is each saved row's list, including rows for sections the
+ * website no longer has, so none of her uploads drop out of sight).
+ */
+export function everyPhoto(saved: unknown[]): SitePhoto[] {
+  const uploads = saved.flatMap(list => Array.isArray(list) ? list : []).flatMap(item => {
+    try { const photo = checkPhoto('gallery', item); return uploadedPhotoId(photo.src) ? [photo] : []; } catch { return []; }
+  });
+  const all = [...(SITE_GALLERIES.gallery.defaults as SitePhoto[]), ...uploads];
+  return all.filter((photo, index) => all.findIndex(other => other.src === photo.src) === index).slice(0, SITE_GALLERIES.gallery.max);
 }
 
 /** A gallery's photos, without the gaps an optional spot can leave. */
