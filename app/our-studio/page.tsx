@@ -8,6 +8,15 @@ const content: ServiceContent = {
   "title": "Meet Jade, your Southampton & New Forest florist.",
   "label": "INSIDE BRAMBLE & PETAL",
   "description": ["Our Southampton studio is a place for conversations, seasonal flowers and careful making. Jade brings your ideas together, from the first inspiration to the final arrangement."],
+  // Ashley's words, December 2026. The homepage's "A little look inside Bramble & Petal" link opens this page.
+  "feature": {
+    "title": <>A little look inside<br /><em>Bramble &amp; Petal.</em></>,
+    "paragraphs": [
+      "We work closely with local flower farms across the New Forest and Winchester, alongside sourcing beautiful, premium flowers from Holland.",
+      "Quality and sustainability are at the heart of what we do, and it’s something that makes Bramble & Petal special.",
+      "We love supporting our local growers because, to us, they’re the heart of floristry. Without them, we wouldn’t have the most important thing of all… the flowers!"
+    ]
+  },
   "closing": "Come with an idea. We’ll grow it together.",
   "sections": [
     {
