@@ -258,6 +258,65 @@ aside .brand small{font-size:8px;letter-spacing:2.6px}
 @media(min-width:1141px) and (max-width:1320px){aside .brand{font-size:18px}}
 .shortHello{display:none}
 @media(max-width:540px){.longHello{display:none}.shortHello{display:inline}.hero h1{font-size:34px;line-height:1.06}.hero h1 i{display:block}.intro.hero{background-position:30% center}.hero .tag{letter-spacing:.07em}.row>span:nth-child(2){text-align:left}.row>span:nth-child(2):before{content:'Due '}}
+dialog.quoting{width:min(1100px,96vw);max-height:95vh;padding:0;border-radius:20px}
+.quoting>.flex{padding:18px 26px;border-bottom:1px solid var(--line)}
+.quoting h2{font-size:29px}
+#qform{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(320px,1fr);background:#f6f7f4}
+#qleft{padding:22px 26px 36px;background:white;overflow:auto;max-height:calc(94vh - 84px);min-width:0}
+#qform p{font-size:13px;line-height:1.45;margin:7px 0}
+#qform .qbrief{margin:0 0 18px;padding:12px 15px;background:#faf0eb;border-radius:10px;color:#654940;overflow-wrap:anywhere}
+.qright{padding:24px;max-height:calc(94vh - 84px);overflow:auto}
+.qright h3{margin:12px 0}
+.qright hr{margin:12px 0}
+.qpair,.qheading,.qtotal{display:flex;align-items:center;justify-content:space-between;padding:7px 0;gap:10px;overflow-wrap:anywhere}
+.qpair strong{white-space:nowrap}
+.qpair.grand{border-top:1px solid var(--line);margin-top:12px;font-size:19px}
+.qheading{margin-bottom:9px}
+.qheading .link{flex-shrink:0}
+.qright small{display:block;margin-bottom:10px;letter-spacing:1.5px}
+.qtotal{background:var(--green);color:white;border-radius:11px;padding:15px;margin-top:12px;flex-wrap:wrap}
+.qtotal strong{font-size:26px}
+#qform .earn{color:var(--green);padding:10px;background:#e0eee5;text-align:center;border-radius:9px}
+#qform .negative,#qerror{color:#9d4033}
+#qform .negative{background:#fae6e2}
+.qactions,.qmode,.qchips{display:flex;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+.qactions button{flex:1;margin:4px;width:auto;white-space:nowrap;text-align:center;padding:12px 8px}
+.qactions .cta:disabled{opacity:.4;cursor:default}
+.qitem{padding:15px;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.qitem summary{cursor:pointer;padding:11px 0;color:#315746;font-weight:600}
+.qitem select{margin:8px 0}
+.qsub{color:#29563e;background:#edf3ec;padding:9px;font-size:13px;border-radius:7px}
+.qblock{padding:18px 0 6px;border-top:1px solid var(--line);margin-top:16px}
+#qform h3{font-size:23px}
+#qform input,#qform select{padding:9px 10px;font-size:14px}
+#qform label{margin:4px 0;color:#4d5f55;font-size:12px;min-width:0}
+.qmode button,.qchips button{padding:8px 11px;font-size:13px;min-height:36px;border:1px solid var(--line);background:white;margin:0 6px 6px 0;border-radius:9px}
+.qmode button[aria-pressed=true],.qchips button:hover{color:#204333;background:#e6efe8;border-color:#7b9886}
+.qline,.qstem,.qextra,.qcols{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 76px 30px;grid-gap:9px}
+.qextra{grid-template-columns:minmax(0,1fr) 65px 100px 28px}
+.qcols{grid-template-columns:1fr 1fr;margin:10px 0}
+.qstem small{display:block;font-size:12px;text-transform:none;letter-spacing:0;color:#69756f}
+.qstem{border-top:1px solid #edf0ee}
+#qform .remove{font-size:20px}
+#qform .qtax{display:flex;align-items:center;font-size:15px}
+.qtax input{width:auto;margin-right:9px}
+#qmobile{display:none}
+#qform.customerOnly{display:block;min-width:min(520px,90vw)}
+#qform.customerOnly #qleft,#qform.customerOnly #qmobile{display:none}
+#qform.customerOnly .qright{max-width:610px;margin:auto}
+@media(max-width:790px){
+dialog.quoting{width:100%;max-width:100%;border-radius:15px}
+.quoting>.flex{padding:12px 17px}.quoting h2{font-size:24px}
+#qform{display:block;padding-bottom:58px}
+#qleft,.qright{max-height:none;padding:15px;overflow:visible}
+#qmobile{display:block;position:sticky;bottom:0;width:100%;background:var(--green);color:white;padding:16px;text-align:center;font-weight:600}
+#qform{padding-bottom:0}#qform h3{font-size:20px}
+.qheading{flex-wrap:wrap}.qline,.qstem{grid-template-columns:1fr 64px 24px}
+.qextra{grid-template-columns:minmax(0,1fr) 55px 85px 24px;grid-gap:5px}
+.qitem{padding:10px}#qform input,#qform select{font-size:16px;padding:9px 6px}
+}
+dialog.quoting{position:fixed;top:0;bottom:0;left:0;right:0;margin:auto;height:fit-content}body:has(dialog.quoting[open]){overflow:hidden}
+.qjump{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.qjump button{background:#edf3ef;color:#1b493b;border-radius:8px;font-size:14px;padding:10px 13px}.qjump button:hover{background:#d6e7df}@media(max-width:550px){.qjump{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 <body>
 <aside><button class="brand" onclick="go(0)"><svg viewBox="0 0 48 56" aria-hidden="true"><path d="M22 53Q18 35 25 25M22 49Q30 30 42 33Q39 45 22 49M21 42Q6 40 4 29Q17 30 21 42M24 25Q0 30 12 13Q13 5 22 12Q28 -4 34 9Q49 6 40 21Q41 34 24 25M25 24Q7 14 20 15Q28 21 29 24Q24 6 32 10Q36 13 28 24Q41 13 38 21Q38 25 25 24Z"/></svg><span>Bramble &amp; Petal<small>FLORIST STUDIO</small></span></button><nav></nav><div class="identity"><span class="avatar">J</span><span>Jade<small>Studio owner</small></span></div></aside>
@@ -272,14 +331,14 @@ const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>
 const cash=n=>n.toLocaleString('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:2});
 const day=s=>s?new Date(s+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Date to agree';
 const seed=[
-['Mia Wilson','Retail','2026-12-16',0,'A hand-tied bouquet in soft pinks and cream. Collection after 3pm.',[],0],
+['Mia Wilson','Retail','2026-12-16',0,'A hand-tied bouquet in soft pinks and cream. Delivery after 3pm.',[],0],
 ['Ella & James','Wedding','2027-06-12',2,'An English garden feel with ivory roses, sweet peas and trailing greenery. Ceremony and reception at the same venue.',[['Bridal bouquet',1,145],['Bridesmaid bouquets',3,65],['Table arrangements',8,85],['Ceremony arch',1,450]],0],
 ['Olivia Grant','Funeral','2026-12-21',1,'A white and green double-ended spray with lilies. Confirm the delivery time with the funeral director.',[],0],
 ['The Willow Rooms','Corporate','2026-12-19',3,'A candlelit winter dinner with low arrangements between place settings.',[['Table flowers',6,70]],0],
 ['Rose Carter','Retail','2026-12-15',4,'Collection at 10am. Include a handwritten birthday card.',[['Seasonal bouquet',1,55]],20],
 ['Amelia & Tom','Wedding','2027-05-08',0,'A spring wedding with a loose meadow-style bouquet and flowers for the church entrance.',[],0]];
 const rows=seed.map(([name,type,date,step,notes,lines,paid],i)=>({name,type,date,step,notes,lines,paid,contact:'customer'+(i+1)+'@example.com',source:'Website',follow:'2026-12-14'}));
-const total=r=>r.lines.reduce((a,l)=>a+l[1]*l[2],0),retail=r=>r.type==='Retail',occasion=r=>retail(r)?'Everyday flowers':r.type;
+const total=r=>r.bill?r.bill.gross:r.lines.reduce((a,l)=>a+l[1]*l[2],0),retail=r=>r.type==='Retail',occasion=r=>retail(r)?'Everyday flowers':r.type;
 const stage=r=>['New enquiry','Contacted','Draft quote','Quote sent','Confirmed','Ready',retail(r)?'Collected':'Delivered'][r.step];
 const action=r=>[retail(r)?'Price bouquet':'Plan consultation','Build quote','Review quote','Record reply','Start preparation',retail(r)?'Confirm collection':'Confirm delivery',r.paid<total(r)?'Record payment':'View summary'][r.step];
 const badge=r=>'<span class="badge b'+r.step+'">'+stage(r)+'</span>';
@@ -323,6 +382,7 @@ function go(i){
  filter=i;search='';home();
 }
 function popup(title,markup){
+ modal.classList.remove("quoting");
  $('#title').textContent=title;$('#body').innerHTML=markup;if(!modal.open)modal.showModal();
 }
 function home(){
@@ -338,16 +398,157 @@ function show(i){
  const path=retail(r)?['Enquiry','Quote','Order','Ready','Collect']:['Enquiry','Plan','Quote','Order','Prepare','Deliver'];
  const index=(retail(r)?[0,1,1,1,2,3,4]:[0,1,2,2,3,4,5])[n];
  const msg=[retail(r)?'Use the bouquet brief to put a price together. No event plan required.':'Agree a date to discuss the brief. The contact details and message are already here.','Turn the brief into a list of flowers and arrangements.','Check quantities and totals before sharing the quote. Internal notes stay private.','Record the customer’s decision or update the quote if they want changes.','Check the flower list and mark the order ready when prepared.',retail(r)?'Confirm the customer has collected their flowers.':'Confirm that the flowers have been delivered.',t>r.paid?'The flowers are handed over. There is still a balance to collect.':'The flowers have been handed over and the balance is paid.'][n];
- main.innerHTML='<button class="back link" onclick="home()">← Back to worklist</button><div class="flex intro"><div><div class="tag">'+occasion(r)+' · '+r.source+' enquiry</div><h1>'+esc(r.name)+'</h1><p>'+day(r.date)+' &nbsp; · &nbsp; '+esc(r.contact)+'</p></div>'+badge(r)+'</div><div class="panel steps">'+path.map((s,j)=>(j?'<i></i>':'')+'<span class="'+(j<index?'done':j===index?'current':'')+'"><b>'+(j<index?icon('check'):j+1)+'</b>'+s+'</span>').join('')+'</div><div class="split"><div><section class="panel pad"><div class="flex"><h2>Customer brief</h2><button class="link" onclick="edit(active)">Edit details</button></div><div class="detail"><p>'+esc(r.notes)+'</p>'+(r.consult?'<p>Consultation · '+day(r.consult)+'</p>':'')+'</div></section><section class="panel pad"><div class="flex"><h2>'+(n>=4?'Order breakdown':'Quote breakdown')+'</h2>'+(n<4?'<button class="link" onclick="price()">Edit quote</button>':'')+'</div><div class="detail">'+breakdown(r)+'</div></section></div><div><section class="panel focus"><div class="tag">Next step</div><h2>'+action(r)+'</h2><p>'+msg+'</p><button class="cta" onclick="advance()">'+action(r)+icon('arrow')+'</button></section><section class="panel pad follow"><h2>'+(n<4?'Follow-up':'Payments')+'</h2><div class="detail">'+(n<4?'<p>'+day(r.follow)+'</p><button class="link" onclick="follow()">Change date</button>':'<p>Received &nbsp; '+cash(r.paid)+'</p><p>Outstanding &nbsp; '+cash(t-r.paid)+'</p>'+(r.paid<t?'<button class="link" onclick="payment()">Record payment</button>':''))+'</div></section></div></div>';
+ main.innerHTML='<button class="back link" onclick="home()">← Back to worklist</button><div class="flex intro"><div><div class="tag">'+occasion(r)+' · '+r.source+' enquiry</div><h1>'+esc(r.name)+'</h1><p>'+day(r.date)+' &nbsp; · &nbsp; '+esc(r.contact)+'</p></div>'+badge(r)+'</div><div class="panel steps">'+path.map((s,j)=>(j?'<i></i>':'')+'<span class="'+(j<index?'done':j===index?'current':'')+'"><b>'+(j<index?icon('check'):j+1)+'</b>'+s+'</span>').join('')+'</div><div class="split"><div><section class="panel pad"><div class="flex"><h2>Customer brief</h2><button class="link" onclick="edit(active)">Edit details</button></div><div class="detail"><p>'+esc(r.notes)+'</p>'+(r.consult?'<p>Consultation · '+day(r.consult)+'</p>':'')+'</div></section><section class="panel pad"><div class="flex"><h2>'+(n>=4?'Order breakdown':'Quote breakdown')+'</h2>'+(n<4?'<button class="link" onclick="price()">Edit costs & quote</button>':'')+'</div><div class="detail">'+breakdown(r)+'</div></section></div><div><section class="panel focus"><div class="tag">Next step</div><h2>'+action(r)+'</h2><p>'+msg+'</p><button class="cta" onclick="advance()">'+action(r)+icon('arrow')+'</button></section><section class="panel pad follow"><h2>'+(n<4?'Follow-up':'Payments')+'</h2><div class="detail">'+(n<4?'<p>'+day(r.follow)+'</p><button class="link" onclick="follow()">Change date</button>':'<p>Received &nbsp; '+cash(r.paid)+'</p><p>Outstanding &nbsp; '+cash(t-r.paid)+'</p>'+(r.paid<t?'<button class="link" onclick="payment()">Record payment</button>':''))+'</div></section></div></div>';
  if(n<4)main.querySelector('.split section').insertAdjacentHTML('beforeend','<button class="remove" id="deleteLead" onclick="deleteEnquiry(active)">Delete enquiry</button>');
- if(n<4)main.querySelector('.split section:nth-child(2)').insertAdjacentHTML('beforeend','<button class="cta flowbtn" onclick="catalogue(active)">＋ Add from price list</button><button class="secondary flowbtn" onclick="builder(active)">Build bouquet</button>');
+ if(n<4)main.querySelector('.split section:nth-child(2)').insertAdjacentHTML('beforeend','<button class="cta flowbtn" onclick="price()">＋ Add from price list</button><button class="secondary flowbtn" onclick="price(&quot;bouquet&quot;)">Build bouquet</button>');
  if(n>=4)main.querySelector('.focus').insertAdjacentHTML('beforeend','<button class="cta" onclick="go(14)">Flower order book →</button>');
  window.scrollTo(0,0);
 }
-function breakdown(r){return r.lines.length?r.lines.map(l=>'<div class="flex"><span>'+l[1]+' × '+esc(l[0])+'</span><span>'+cash(l[1]*l[2])+'</span></div>').join('')+'<div class="flex"><strong>Total</strong><h3>'+cash(total(r))+'</h3></div>':'<p>No items priced yet.</p>'}
+const penny=v=>Math.round((v+Number.EPSILON)*100)/100;
+const pricingDefaults={markup:75,waste:10,rate:25,vat:20};
+const supplies=[['Wrapping paper',0.65],['White chiffon ribbon',0.30],['Green chiffon ribbon',0.30],['Gift bag',1.20],['Message card',0.35],['Floral foam',1.75]];
+let draft,who,showCustomer=false;
+function newCosts(){
+ return {...pricingDefaults,minutes:0,extras:[],deliver:false,fee:0,travel:0,discount:0,tax:false};
+}
+function snapshot(l){
+ const [name,qty,base,recipe,old]=l;
+ const prices=old?copy(old.prices):{};
+ for(const [i] of parts(recipe||{}))if(prices[i]==null)prices[i]=flowers[i].cost;
+ return {name,qty,base:old?old.base:base,recipe:copy(recipe||{}),auto:old?old.auto:false,prices};
+}
+function compute(q){
+ const c=q.costs;
+ const lines=q.items.map(a=>{
+  const stems=penny(parts(a.recipe).reduce((s,[i,n])=>s+n*a.prices[i],0));
+  const waste=penny(stems*c.waste/100),base=penny(stems+waste);
+  const unit=a.auto?penny(base+penny(base*c.markup/100)):a.base;
+  return {unit,stems,waste,amount:penny(unit*a.qty)};
+ });
+ const sum=k=>penny(lines.reduce((v,l,i)=>v+l[k]*q.items[i].qty,0));
+ const flowersCost=sum('stems'),waste=sum('waste');
+ const materials=penny(c.extras.reduce((n,e)=>n+e.qty*e.cost,0));
+ const labour=penny(c.minutes*c.rate/60),extras=penny(materials+labour);
+ const extrasPrice=penny(extras+penny(extras*c.markup/100));
+ const delivery=c.deliver?c.fee:0;
+ const subtotal=penny(lines.reduce((v,l)=>v+l.amount,0)+extrasPrice+delivery);
+ const net=penny(Math.max(0,subtotal-c.discount));
+ const vat=c.tax?penny(net*c.vat/100):0;
+ const outlay=penny(flowersCost+waste+extras+(c.deliver?c.travel:0));
+ const profit=penny(net-outlay);
+ return {lines,flowersCost,waste,materials,labour,extrasPrice,delivery,subtotal,net,vat,outlay,profit,margin:net?100*profit/net:0,gross:penny(net+vat)};
+}
+function pairText(label,value){return '<div class="qpair"><span>'+label+'</span><strong>'+cash(value)+'</strong></div>'}
+function breakdown(r){
+ if(!r.lines.length)return '<p>No items priced yet.</p>';
+ const bill=r.bill;
+ return r.lines.map(l=>pairText(l[1]+' × '+esc(l[0]),penny(l[1]*l[2]))).join('')+
+ (bill?(bill.extrasPrice?pairText('Finishing & preparation',bill.extrasPrice):'')+
+ (r.costs.deliver?pairText('Delivery',bill.delivery):'')+
+ (r.costs.discount?pairText('Discount',-r.costs.discount):'')+
+ (r.costs.tax?pairText('VAT ('+r.costs.vat+'%)',bill.vat):''):'')+
+ '<div class="qpair grand"><b>Total</b><strong>'+cash(total(r))+'</strong></div>';
+}
+function asRecord(){
+ const bill=compute(draft);
+ return {lines:draft.items.map((a,i)=>[a.name.trim(),a.qty,bill.lines[i].unit,copy(a.recipe),{base:a.base,auto:a.auto,prices:copy(a.prices)}]),costs:copy(draft.costs),bill};
+}
+function price(mode='edit'){
+ const r=rows[active];if(!r||r.step>=4)return;
+ who=active;showCustomer=false;
+ draft={items:r.lines.map(snapshot),costs:copy(r.costs||newCosts())};
+ if(mode==='bouquet')draft.items.push(snapshot(['Bespoke bouquet',1,0,{}, {base:0,prices:{},auto:true}]));
+ popup('Build quote','');modal.classList.add('quoting');renderQuote();
+}
+function qNum(label,path,v,min=0,step='0.01'){
+ return '<label>'+label+'<input aria-label="'+label+'" type="number" inputmode="decimal" data-key="'+path+'" value="'+v+'" min="'+min+'" step="'+step+'" required></label>';
+}
+function qName(label,path,v){
+ return '<label>'+label+'<input data-key="'+path+'" value="'+esc(v)+'" required pattern=".*\\S.*" maxlength="90"></label>';
+}
+function swap(op){op();renderQuote()}
+function addProduct(i){
+ if(i==='')return;
+ const p=library[+i];
+ if(parts(p[2]).some(([k])=>flowers[k].deleted)){alert('Restore the missing stock item before adding this recipe.');return}
+ swap(()=>draft.items.push(snapshot(line(p))));
+}
+function addBouquet(){
+ swap(()=>draft.items.push({name:'Bespoke bouquet',qty:1,auto:true,base:0,recipe:{},prices:{}}));
+}
+function addStem(i,k){
+ if(k==='')return;
+ const a=draft.items[i];a.recipe[k]=(a.recipe[k]||0)+1;if(a.prices[k]==null)a.prices[k]=flowers[k].cost;renderQuote();
+}
+function addSupply(i){
+ const [name,cost]=supplies[i]||['',0];
+ const e=draft.costs.extras.find(x=>name&&x.name===name&&x.cost===cost);
+ if(e)e.qty++;else draft.costs.extras.push({name,cost,qty:1});
+ renderQuote();
+}
+function itemUI(a,i){
+ const path='items.'+i+'.';
+ return '<section class="qitem"><div class="qline">'+qName('Arrangement',path+'name',a.name)+qNum('Qty',path+'qty',a.qty,1,1)+'<button type="button" class="remove" aria-label="Remove arrangement" onclick="swap(()=>draft.items.splice('+i+',1))">×</button></div>'+
+ '<div class="qmode"><button type="button" aria-pressed="'+a.auto+'" onclick="swap(()=>draft.items['+i+'].auto=true)">Use markup</button><button type="button" aria-pressed="'+!a.auto+'" onclick="fixed('+i+')">Fixed price</button></div>'+
+ (!a.auto?qNum('Fixed price each (£)',path+'base',a.base,0.01)+'<p>Already priced. Markup only applies to custom items and extras.</p>':'')+
+ '<details '+(a.auto?'open':'')+'><summary>Flowers & foliage · '+parts(a.recipe).length+' varieties</summary>'+
+ parts(a.recipe).map(([k,n])=>'<div class="qstem"><span>'+esc(flowers[k].name)+'<small>'+cash(a.prices[k])+' / '+esc(flowers[k].unit)+' · '+flowers[k].on+' on hand</small></span>'+qNum('Qty each',path+'recipe.'+k,n,1,1)+'<button type="button" class="remove" aria-label="Remove flower" onclick="swap(()=>delete draft.items['+i+'].recipe['+k+'])">×</button></div>').join('')+
+ '<select aria-label="Add a flower" onchange="addStem('+i+',this.value)"><option value="">＋ Add a flower or foliage</option>'+flowers.map((f,k)=>f.deleted?'':'<option value="'+k+'">'+esc(f.name)+' · '+cash(f.cost)+' / '+f.unit+'</option>').join('')+'</select></details>'+
+ '<div class="qsub" id="sub'+i+'"></div></section>';
+}
+function fixed(i){const a=draft.items[i];if(a.auto)a.base=compute(draft).lines[i].unit;a.auto=false;renderQuote()}
+function renderQuote(){
+ const c=draft.costs,r=rows[who],y=modal.scrollTop;
+ const pos=$('#qleft')?$('#qleft').scrollTop:0;
+ const opened=Array.from(modal.querySelectorAll('details[open][id]')).map(d=>d.id);
+ $('#title').textContent='Quote for '+r.name;
+ $('#body').innerHTML='<form id="qform"><div id="qleft">'+
+ '<p class="qbrief">'+esc(occasion(r))+' · '+day(r.date)+'<br>'+esc(r.notes)+'</p>'+
+ '<div class="qjump">'+['Wrapping','Time & markup','Delivery','Discount & VAT'].map((t,i)=>'<button type="button" onclick="document.querySelectorAll(&quot;#qleft .qblock&quot;)['+i+'].scrollIntoView()">'+t+'</button>').join('')+'</div>'+
+ '<div class="qheading"><h3>Flowers & arrangements</h3><button type="button" class="link" onclick="addBouquet()">＋ Build bouquet</button></div>'+
+ '<select id="pick" aria-label="Choose a saved arrangement" onchange="addProduct(this.value)"><option value="">＋ Add from price list</option>'+library.map((p,i)=>'<option value="'+i+'">'+esc(p[0])+' · '+cash(p[1])+'</option>').join('')+'</select>'+
+ draft.items.map(itemUI).join('')+
+ '<section class="qblock"><h3>Wrapping & extras</h3><p>Tap to add one. Quantities cover the whole order. Paper and sundry prices are examples.</p><div class="qchips">'+supplies.map((s,i)=>'<button type="button" onclick="addSupply('+i+')">＋ '+s[0]+' · '+cash(s[1])+'</button>').join('')+'<button type="button" onclick="addSupply(-1)">＋ Other cost</button></div>'+
+ c.extras.map((e,i)=>'<div class="qextra">'+qName('Material','costs.extras.'+i+'.name',e.name)+qNum('Qty','costs.extras.'+i+'.qty',e.qty,.01)+qNum('Cost each (£)','costs.extras.'+i+'.cost',e.cost)+'<button type="button" class="remove" aria-label="Remove extra" onclick="swap(()=>draft.costs.extras.splice('+i+',1))">×</button></div>').join('')+'</section>'+
+ '<section class="qblock"><h3>Time & pricing</h3><div class="qcols">'+qNum('Minutes for order','costs.minutes',c.minutes)+qNum('Hourly rate (£)','costs.rate',c.rate)+qNum('Markup (%)','costs.markup',c.markup)+qNum('Flower waste (%)','costs.waste',c.waste)+'</div><p id="explain"></p></section>'+
+ '<section class="qblock"><h3>Collection or delivery</h3><div class="qmode"><button type="button" aria-pressed="'+!c.deliver+'" onclick="swap(()=>draft.costs.deliver=false)">Collection</button><button type="button" aria-pressed="'+c.deliver+'" onclick="swap(()=>draft.costs.deliver=true)">Delivery</button></div>'+
+ (c.deliver?'<div class="qcols">'+qNum('Charge customer (£)','costs.fee',c.fee)+qNum('Your travel cost (£)','costs.travel',c.travel)+'</div><p>Added once per order. Travel costs reduce earnings.</p>':'')+
+ '</section><section class="qblock"><h3>Discount & VAT</h3><div class="qcols">'+qNum('Discount (£)','costs.discount',c.discount)+'<label class="qtax"><input type="checkbox" '+(c.tax?'checked':'')+' onchange="swap(()=>draft.costs.tax=this.checked)"> Apply VAT</label>'+(c.tax?qNum('VAT (%)','costs.vat',c.vat):'')+'</div></section><p>Preview only. Check sample material costs and settings before quoting.</p></div>'+
+ '<div class="qright"><div id="bill"></div><div class="qactions"><button type="button" class="secondary" id="toggleView">Customer view</button><button class="cta" id="saveDraft">Save quote</button></div><p id="qerror" role="status"></p></div>'+
+ '<button type="button" id="qmobile" onclick="document.querySelector(\'.qright\').scrollIntoView({block:\'end\'})"></button></form>';
+ opened.forEach(id=>{if($('#'+id))$('#'+id).open=true});
+ $('#qform').oninput=e=>{
+  const el=e.target;if(!el.dataset.key)return;
+  const p=el.dataset.key.split('.'),key=p.pop(),obj=p.reduce((o,k)=>o[k],draft);
+  obj[key]=el.type==='number'?Math.max(0,Number(el.value)||0):el.value;
+  refreshQuote();
+ };
+ $('#toggleView').onclick=()=>{showCustomer=!showCustomer;refreshQuote();modal.scrollTop=0};
+ $('#qform').onsubmit=e=>{
+  e.preventDefault();if(!validQuote())return;
+  Object.assign(rows[who],asRecord(),{step:2});
+  modal.close();modal.classList.remove('quoting');show(who);
+ };
+ refreshQuote();$('#qleft').scrollTop=pos;modal.scrollTop=y;
+}
+function validQuote(){
+ const c=draft.costs,b=compute(draft);
+ return draft.items.length>0&&draft.items.every(a=>parts(a.recipe).length&&a.name.trim())&&c.discount<=b.subtotal&&Number.isFinite(b.gross)&&b.gross>0&&$('#qform').checkValidity();
+}
+function refreshQuote(){
+ const c=draft.costs,b=compute(draft),ok=validQuote();
+ b.lines.forEach((l,i)=>$('#sub'+i).textContent=cash(l.stems)+' flower cost each · '+cash(l.unit)+' selling price × '+draft.items[i].qty+' = '+cash(l.amount));
+ $('#explain').textContent='A £10 cost sells for '+cash(10+c.markup/10)+' at this markup. Waste applies only to flowers.';
+ $('#bill').innerHTML=showCustomer?'<small>Customer view</small><h3>'+esc(rows[who].name)+'</h3>'+breakdown(asRecord()):'<small>Private · Studio costs</small>'+pairText('Flowers',b.flowersCost)+pairText('Waste allowance',b.waste)+pairText('Wrapping & extras',b.materials)+pairText('Labour',b.labour)+pairText('Travel cost',c.deliver?c.travel:0)+pairText('Total cost',b.outlay)+'<hr>'+pairText('Arrangements',penny(b.lines.reduce((s,l)=>s+l.amount,0)))+pairText('Finishing & preparation',b.extrasPrice)+pairText('Delivery charge',b.delivery)+(c.discount?pairText('Discount',-c.discount):'')+(c.tax?pairText('VAT',b.vat):'')+'<div class="qtotal"><span>Customer total</span><strong>'+cash(b.gross)+'</strong></div><p class="earn '+(b.profit<0?'negative':'')+'">'+(b.profit<0?'Estimated loss ':'Estimated profit ')+cash(Math.abs(b.profit))+' · '+b.margin.toFixed(1)+'% margin</p>';
+ $('#qmobile').textContent='Review quote · '+cash(b.gross)+' ↓';
+ $('#qform').classList.toggle('customerOnly',showCustomer);
+ $('#toggleView').textContent=showCustomer?'Studio costs':'Customer view';
+ $('#saveDraft').disabled=!ok;
+ $('#qerror').textContent=ok?'':!draft.items.length?'Add an arrangement to start.':draft.items.some(a=>!parts(a.recipe).length)?'Choose flowers for each arrangement.':c.discount>=b.subtotal?'Check the discount and selling price.':'Check the highlighted fields.';
+}
 function form(title,html,button,done){
  popup(title,'<form>'+html+'<button class="cta">'+button+'</button></form>');
- $('#body form').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target);if(done(data)===false)return;modal.close();show(active)};
+ $('#body form').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target);const result=done(data);if(result===false)return;modal.close();show(active);if(result==='quote')price()};
 }
 function field(label,key,val='',type='text',extra=''){return '<label>'+label+'<input type="'+type+'" name="'+key+'" value="'+esc(val)+'" '+extra+'></label>'}
 function edit(i){
@@ -359,15 +560,10 @@ function payment(){
  const r=rows[active],due=+(total(r)-r.paid).toFixed(2);
  form('Record payment','<p>Sample entry only. No money will be taken.</p>'+field('Amount received (£)','paid',due,'number','step="0.01" min="0.01" required max="'+due+'"'),'Record amount',d=>r.paid=+(r.paid+Number(d.get('paid'))).toFixed(2))
 }
-function price(){
- const r=rows[active];
- popup("Edit quote",'<form>'+r.lines.map((l,i)=>'<div class="stockline"><span>'+esc(l[0])+'<p>'+cash(l[2])+' each</p></span><input aria-label="Quantity" required type="number" min="0" name="v'+i+'" value="'+l[1]+'"></div>').join('')+'<p>Set a quantity to zero to remove an item.</p><button class="cta">Save changes</button></form><button class="link space" onclick="modal.close();catalogue(active)">Add from price list →</button>');
- $('#body form').onsubmit=e=>{e.preventDefault();r.lines=r.lines.map((l,i)=>[l[0],Number(e.target.elements['v'+i].value),l[2],l[3]]).filter(l=>l[1]);r.step=r.lines.length?2:0;modal.close();show(active)};
-}
 function advance(){
  const r=rows[active],n=r.step;
  if(n===0&&!retail(r))return form('Plan consultation',field('Consultation date','date',r.consult,'date','required'),'Save consultation',d=>{r.consult=d.get('date');r.step=1});
- if(n<2)return catalogue(active);
+ if(n<2)return price();
  if(n===6)return r.paid<total(r)?payment():popup('Order summary',breakdown(r)+'<p>Paid in full.</p>');
  if(n===3&&parts(flowerNeeds(r)).some(([i])=>flowers[i].deleted))return popup('Restore stock first','<p>Restore the deleted flower in Stock list before confirming this order.</p>');
  if(n===4){
@@ -417,15 +613,17 @@ function attach(id,target){
  const p=library[id];
  if(parts(p[2]).some(([i])=>flowers[i].deleted))return popup('Restore stock first','<p>Restore the deleted flower in Stock list before adding this product.</p>');
  form('Add to quote','<h3 class="space">'+esc(p[0])+' · '+cash(p[1])+'</h3><p>'+desc(p[2])+'</p><label>Customer<select required name="customer">'+eligible().map(({r,i})=>'<option value="'+i+'" '+(i===target?'selected':'')+'>'+esc(r.name)+' · '+day(r.date)+'</option>').join('')+'</select></label>'+field('Quantity','n',1,'number','min="1" required')+'<p>Adding an item creates a draft. Only confirmed orders enter the buying list.</p>','Add to customer',d=>{
- active=Number(d.get('customer'));const r=rows[active];r.lines.push(line(p,Number(d.get('n'))));r.step=2;filter=0;search='';
+ active=Number(d.get('customer'));const r=rows[active];r.lines.push(line(p,Number(d.get('n'))));r.step=2;
+ draft={items:r.lines.map(snapshot),costs:copy(r.costs||newCosts())};Object.assign(r,asRecord());filter=0;search='';return 'quote';
  });
 }
 function builder(target=-1,id=-1){
+ if(target>=0&&id<0){active=target;return price("bouquet")}
  if(id>=0&&parts(library[id][2]).some(([i])=>flowers[i].deleted))return popup('Restore stock first','<p>Restore the deleted flower in Stock list before editing this recipe.</p>');
  const p=library[id]||['Bespoke bouquet',0,{},'Custom'];
  popup(id<0?'Build a bouquet':'Edit saved recipe','<form id="build">'+field('Product name','name',p[0],'text','required')+'<input id="find" placeholder="Find a flower or foliage" type="search" aria-label="Find flowers"><div id="recipeList">'+flowers.map((f,i)=>f.deleted?'':'<div class="stockline"><div>'+esc(f.name)+'<p>'+cash(f.cost)+' / '+esc(f.unit)+' · '+f.on+' on hand</p></div><input aria-label="'+esc(f.name)+' quantity" type="number" min="0" step="1" name="f'+i+'" value="'+(p[2][i]||0)+'"></div>').join('')+'</div><div class="flowmsg" id="calc"></div>'+field('Selling price per arrangement (£)','value',p[1]||'','number','min="0.01" step="0.01" required')+'<button class="cta">'+(id<0?'Save product & choose customer':'Save price and recipe')+'</button></form>');
  const read=()=>{const o={};flowers.forEach((f,i)=>{if(f.deleted)return;let n=Number($('#build').elements['f'+i].value);if(n>0)o[i]=n});return o};
- const refresh=()=>{const o=read();$('#calc').textContent='Flower cost '+cash(cost(o))+' · '+parts(o).length+' varieties';$('#build .cta').disabled=!parts(o).length};
+ const refresh=()=>{const o=read();const base=penny(cost(o)*(1+pricingDefaults.waste/100));const suggested=penny(base*(1+pricingDefaults.markup/100));$('#calc').innerHTML='Flower cost '+cash(cost(o))+' · '+parts(o).length+' varieties<br><button type="button" class="link" id="suggest">Use '+cash(suggested)+' with '+pricingDefaults.markup+'% markup and '+pricingDefaults.waste+'% waste</button><p>Add wrapping, labour and delivery on the customer quote.</p>';$('#suggest').onclick=()=>$('#build').elements.value.value=suggested;$('#build .cta').disabled=!parts(o).length};
  $('#find').oninput=e=>document.querySelectorAll('#recipeList .stockline').forEach(el=>el.style.display=el.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'flex':'none');
  $('#build').oninput=refresh;refresh();
  $('#build').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),item=[d.get('name'),Number(d.get('value')),read(),p[3]];modal.close();
@@ -574,5 +772,12 @@ function restoreDeleted(){
  popup('Deleted stock','<p>Restore a variety with zero on hand, then enter its current quantity.</p>'+flowers.map((f,i)=>f.deleted?'<div class="stockline">'+esc(f.name)+'<button class="link" onclick="flowers['+i+'].deleted=false;modal.close();stockList()">Restore</button></div>':'').join(''));
 }
 
-home();
+function sample(){
+ show(0);price();
+ draft.items=[snapshot(['Seasonal bouquet',1,0,{3:5,14:5,11:4},{auto:true,base:0,prices:{}}])];
+ draft.costs.extras=[{name:'Wrapping paper',qty:2,cost:0.65},{name:'White chiffon ribbon',qty:1,cost:0.30}];
+ Object.assign(draft.costs,{minutes:20,deliver:true,fee:6,travel:2.5});
+ renderQuote();
+}
+sample();
 </script></body></html>
