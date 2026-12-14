@@ -113,7 +113,10 @@ td p{font-size:12px;margin-top:4px}
 .flowmsg{padding:14px;background:#ebece4;border-radius:8px;margin:14px 0}
 .mark{font-size:13px;color:#825741}
 @media(max-width:880px){.grid3{grid-template-columns:1fr}.tools .cta{margin-left:0}.flex.tools>*{margin:8px 0}}
-</style>
+@media(max-width:760px){#stockTable thead{display:none}#stockTable tr{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:12px}#stockTable td{border:none;padding:8px;font-size:14px;white-space:normal}#stockTable td:first-child{grid-column:1/3}#stockTable td:last-child{grid-row:1;grid-column:3;text-align:right}#stockTable td:before{display:block;font-size:11px;color:var(--muted)}#stockTable td:nth-child(2):before{content:'Unit cost'}#stockTable td:nth-child(3):before{content:'On hand'}#stockTable td:nth-child(4):before{content:'Reserved'}#stockTable td:nth-child(5):before{content:'Free to use'}#stockTable td:nth-child(6):before{content:'On order'}#stockTable td:nth-child(7):before{content:'Value'}#stockMode{display:block}}
+ #stockSearch{max-width:300px}#stockMode{flex-shrink:0}#stockTable td{vertical-align:middle}
+ @media(max-width:880px){#stockSearch{max-width:none}#stockMode{display:block}#stockMode~button{display:block}.stockcards{grid-template-columns:repeat(3,1fr);grid-gap:5px}.stockcards .panel{padding:10px}.stockcards small{letter-spacing:0;font-size:10px;min-height:32px}.stockcards h2{font-size:19px;margin:6px 0}}
+ </style>
 <body>
 <aside><img src="../../public/assets/brand-logo.png" alt="Bramble & Petal Florist Studio"><span class="tag">Business Studio</span><nav></nav></aside>
 <div id="wrap"><header class="top"><button id="menu" aria-label="Open menu">☰</button><div class="switch"><button id="business" class="on">Business Studio</button><button id="client">Client Studio</button></div><div class="align"><span class="muted">Preview · Illustrative stock</span><span class="avatar">J</span></div></header>
@@ -142,18 +145,18 @@ let filter=0,search='',active=0;
 const groups=[['All',r=>true],['New enquiries',r=>r.step===0],['Quotes to prepare',r=>[1,2].includes(r.step)],['Awaiting reply',r=>r.step===3],['Orders to fulfil',r=>[4,5].includes(r.step)],['Orders',r=>r.step>=4],['Quotes',r=>r.step>=1&&r.step<=3],['Enquiries',r=>r.step===0]];
 const count=i=>rows.filter(groups[i][1]).length;
 function nav(){
- $('nav').innerHTML=[['home','Home',0],['clients','Enquiries',7],['orders','Quotes',6],['suppliers','Orders',5],['calendar','Calendar',8],['events','Clients',9],['flower','Price list',13],['delivery','Flower order book',14],['finance','Finance',11],['studio','More tools',12]].map(([k,name,id])=>(id===10?'<hr>':'')+'<button class="'+(filter===id?'active':'')+'" onclick="go('+id+')">'+icon(k)+name+(id===7?'<span class="count">'+count(1)+'</span>':'')+'</button>').join('');
+ $('nav').innerHTML=[['home','Home',0],['clients','Enquiries',7],['orders','Quotes',6],['suppliers','Orders',5],['calendar','Calendar',8],['events','Clients',9],['flower','Stock list',15],['orders','Price list',13],['delivery','Flower order book',14],['finance','Finance',11],['studio','More tools',12]].map(([k,name,id])=>(id===10?'<hr>':'')+'<button class="'+(filter===id?'active':'')+'" onclick="go('+id+')">'+icon(k)+name+(id===7?'<span class="count">'+count(1)+'</span>':'')+'</button>').join('');
 }
 function go(i){
  $('aside').classList.remove('open');
- if(i===13)return catalogue();if(i===14)return book();if(i>=8)return tools(i);
+ if(i===15)return stockList();if(i===13)return catalogue();if(i===14)return book();if(i>=8)return tools(i);
  filter=i;search='';home();
 }
 function popup(title,markup){
  $('#title').textContent=title;$('#body').innerHTML=markup;if(!modal.open)modal.showModal();
 }
 function home(){
- nav();
+ if(filter>=8)filter=0;nav();
  main.innerHTML='<div class="flex intro"><div><div class="tag">Monday · 14 December 2026</div><h1>Good afternoon, Jade</h1><p>Choose a customer to see their brief, quote and next step.</p></div><button class="cta" onclick="edit(-1)">'+icon('plus')+'New enquiry</button></div><div class="cards">'+['clients','flower','calendar','orders'].map((k,j)=>'<button class="'+(filter===j+1?'selected':'')+'" onclick="go('+(filter===j+1?0:j+1)+')"><span class="emblem">'+icon(k)+'</span><span><span class="num">'+count(j+1)+'</span>'+groups[j+1][0]+'</span></button>').join('')+'</div><section class="panel"><div class="flex tools"><h2>'+(filter?groups[filter][0]:'Customers &amp; orders')+'</h2><input id="search" placeholder="Search clients or occasions" type="search" aria-label="Search clients or occasions"></div><div class="row head"><span>Client</span><span>Required by</span><span>Stage</span><span>Quote total</span><span>Next step</span></div><div id="list"></div></section><div class="flex foot"><span>Preview · Fictional customers and stock · Reload to reset</span><button class="link" onclick="go(0)">Show all customers</button></div>';
  $('#search').value=search;$('#search').oninput=e=>{search=e.target.value;list()};list();window.scrollTo(0,0)
 }
@@ -299,12 +302,46 @@ function buyList(){
 }
 function stock(){
  popup('Stock & deliveries','<p>Enter usable quantities on hand, excluding flowers already made up. Receive incoming lines once they arrive.</p><form>'+flowers.map((f,i)=>'<div class="stockline"><span>'+esc(f.name)+'<p>'+esc(f.unit)+'</p>'+f.incoming.map((a,j)=>'<button class="link" type="button" onclick="receive('+i+','+j+',this)">Receive '+a.qty+' · '+day(a.date)+'</button>').join('<br>')+'</span><input aria-label="'+esc(f.name)+'" required name="s'+i+'" type="number" min="0" value="'+f.on+'"></div>').join('')+'<button class="cta">Update sample stock</button></form>');
- $('#body form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);flowers.forEach((f,i)=>{f.on=Number(d.get('s'+i));f.incoming=f.incoming.filter((_,j)=>!d.has('receive'+i+'-'+j))});modal.close();book()};
+ $('#body form').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);flowers.forEach((f,i)=>{f.on=Number(d.get('s'+i));f.incoming=f.incoming.filter((_,j)=>!d.has('receive'+i+'-'+j))});modal.close();if(filter===15)stockList();else book()};
 }
 function receive(i,j,b){
  const input=$('#body form').elements['s'+i];input.value=Number(input.value)+flowers[i].incoming[j].qty;
  b.disabled=true;b.textContent='Receipt pending save';b.insertAdjacentHTML('afterend','<input type="hidden" name="receive'+i+'-'+j+'">');
 }
 
-home();
+let stockMode='all', stockTerm='';
+function stockList(){
+ filter=15;nav();
+ const data=forecast('9999-12-31').list;
+ const entries=flowers.map((f,i)=>{
+  const used=data.find(x=>x.i===i);
+  const reserved=used?used.stock:0;
+  return {f,i,reserved,free:f.on-reserved,incoming:f.incoming.reduce((s,a)=>s+a.qty,0)};
+ }).sort((a,b)=>b.f.on-a.f.on||a.f.name.localeCompare(b.f.name));
+ main.innerHTML='<div class="flex intro"><div><div class="tag">Flowers & foliage</div><h1>Stock list</h1><p>Sample quantities · Reload to reset. Confirmed orders reserve stock first.</p></div><button class="cta" onclick="editStock(-1)">＋ Add flower</button></div>'+
+ '<div class="grid3 stockcards">'+[['Varieties on hand',flowers.filter(f=>f.on>0).length+' of '+flowers.length],['Stock value at cost',cash(flowers.reduce((s,f)=>s+f.cost*f.on,0))],['Varieties on order',entries.filter(x=>x.incoming).length]].map(([label,n])=>'<section class="panel"><small>'+label+'</small><h2>'+n+'</h2></section>').join('')+'</div>'+
+ '<section class="panel"><div class="flex tools"><input id="stockSearch" type="search" aria-label="Search stock" placeholder="Find flowers or foliage"><select id="stockMode" aria-label="Filter stock" style="width:auto"><option value="all">All varieties</option><option value="on">In stock</option><option value="free">Free to use</option><option value="none">Out of stock</option><option value="incoming">On order</option></select><button class="link" onclick="stock()">Receive deliveries</button><button class="secondary" onclick="go(14)">Flower order book →</button></div>'+
+ '<div class="scroller"><table id="stockTable"><thead><tr><th>Flower / foliage</th><th>Unit cost</th><th>On hand</th><th>Reserved</th><th>Free to use</th><th>On order</th><th>Value</th><th>Action</th></tr></thead><tbody></tbody></table></div></section><p class="foot">Reserved includes confirmed, unprepared work with a due date. Incoming stock only becomes available once received.</p>';
+ const render=()=>{
+ const list=entries.filter(({f,free,incoming})=>f.name.toLowerCase().includes(stockTerm.toLowerCase().trim())&&({all:true,on:f.on>0,free:free>0,none:!f.on,incoming:incoming>0})[stockMode]);
+ $('#stockTable tbody').innerHTML=list.map(({f,i,reserved,free,incoming})=>'<tr><td><strong>'+esc(f.name)+'</strong><p>Per '+esc(f.unit)+'</p></td><td>'+cash(f.cost)+'</td><td>'+f.on+'</td><td>'+reserved+'</td><td><span class="badge '+(free?'':'b0')+'">'+free+'</span></td><td>'+incoming+'</td><td>'+cash(f.cost*f.on)+'</td><td><button class="link" onclick="editStock('+i+')">Edit</button></td></tr>').join('')||'<tr><td colspan="8">No matching flowers.</td></tr>';
+ };
+ $('#stockSearch').value=stockTerm;$('#stockMode').value=stockMode;
+ $('#stockSearch').oninput=e=>{stockTerm=e.target.value;render()};
+ $('#stockMode').onchange=e=>{stockMode=e.target.value;render()};
+ render();
+}
+function editStock(i){
+ const f=flowers[i]||{name:'',cost:0,on:0,pack:1,unit:'stem',incoming:[]};
+ popup(i<0?'Add flower':'Edit stock','<form>'+field('Flower or foliage','name',f.name,'text','required pattern=".*\\S.*"')+'<label>Unit<select name="unit" '+(i>=0?'disabled':'')+'>'+['stem','bunch','unit'].map(u=>'<option '+(u===f.unit?'selected':'')+'>'+u+'</option>').join('')+'</select></label>'+field('Cost per unit (£)','cost',String(f.cost),'number','required min="0" step="0.001"')+field('Quantity on hand including reserved stock','on',String(f.on),'number','required min="0"')+field('Units per supplier pack','pack',String(f.pack),'number','required min="1"')+'<p id="stockError" role="alert"></p><button class="cta">Save sample stock</button></form>');
+ $('#body form').onsubmit=e=>{
+ e.preventDefault();const d=new FormData(e.target),name=d.get('name').trim(),unit=d.get('unit')||f.unit;
+ if(!name||flowers.some((x,k)=>i!==k&&x.unit===unit&&x.name.toLowerCase()===name.toLowerCase())){$('#stockError').textContent='Choose a unique name or edit the existing flower.';return}
+ Object.assign(f,{name,unit,on:+d.get('on'),pack:+d.get('pack'),cost:+d.get('cost')});
+ if(i<0)flowers.push(f);
+ modal.close();stockMode='all';stockTerm='';stockList();
+ };
+}
+
+stockList();
 </script></body></html>
