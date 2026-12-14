@@ -334,7 +334,7 @@ dialog:has(#build){width:545px}#build summary{font-weight:600;color:var(--green)
 #cats::-webkit-scrollbar{display:none}#cats{scrollbar-width:none}
 #cart .toggle button{text-align:center}.piece .shot{width:55px;height:55px}.brand{margin-left:0}.shophead h1{margin:0}.shop #cart button{cursor:pointer}#profile .steps{margin-bottom:0}#profile .box{padding:17px}#profile .intro{margin-bottom:10px}.piece .stepper button{text-align:center}.person button{min-width:0;overflow-wrap:anywhere}
 @media(max-width:860px){#cart.openBag{padding-bottom:calc(25px + env(safe-area-inset-bottom))}#bag{bottom:calc(74px + env(safe-area-inset-bottom))}#cart.openBag{z-index:650}.shop .buy img.shot{height:auto}.shop .tile b{overflow-wrap:anywhere}}
-</style>
+#extraSummary{margin:16px 0 0;background:#eff5ed;color:#204638;padding:12px;border-radius:9px;font-weight:600;font-size:14px}.qblock small{letter-spacing:0;text-transform:none;font-size:12px}</style>
 <body>
 <aside><button class="brand" onclick="go(0)"><svg viewBox="0 0 48 56" aria-hidden="true"><path d="M22 53Q18 35 25 25M22 49Q30 30 42 33Q39 45 22 49M21 42Q6 40 4 29Q17 30 21 42M24 25Q0 30 12 13Q13 5 22 12Q28 -4 34 9Q49 6 40 21Q41 34 24 25M25 24Q7 14 20 15Q28 21 29 24Q24 6 32 10Q36 13 28 24Q41 13 38 21Q38 25 25 24Z"/></svg><span>Bramble &amp; Petal<small>FLORIST STUDIO</small></span></button><nav></nav><div class="identity"><span class="avatar">J</span><span>Jade<small>Studio owner</small></span></div></aside>
 <div id="wrap"><header class="top"><button id="menu" aria-label="Open menu">☰</button><span id="crumb"></span><button class="finder" onclick="people();document.querySelector('#find').focus()"><span>Search customers</span>⌕</button><small>PREVIEW</small></header>
@@ -418,7 +418,9 @@ function compute(q){
  const flowersCost=sum('stems'),waste=sum('waste');
  const materials=penny(c.extras.reduce((n,e)=>n+e.qty*e.cost,0));
  const labour=penny(c.minutes*c.rate/60),extras=penny(materials+labour);
- const extrasPrice=c.included?0:penny(extras+penny(extras*c.markup/100));
+ const chargeableMaterials=penny(c.extras.reduce((n,e)=>n+Math.max(0,penny(e.qty*e.cost)- (e.includedCost||0)),0));
+ const chargeable=penny(chargeableMaterials+Math.max(0,labour-(c.includedLabour||0)));
+ const extrasPrice=penny(chargeable+penny(chargeable*c.markup/100));
  const delivery=c.deliver?c.fee:0;
  const subtotal=penny(lines.reduce((v,l)=>v+l.amount,0)+extrasPrice+delivery);
  const net=penny(Math.max(0,subtotal-c.discount));
@@ -432,7 +434,7 @@ function breakdown(r){
  if(!r.lines.length)return '<p>No items priced yet.</p>';
  const bill=r.bill;
  return r.lines.map(l=>pairText(l[1]+' × '+esc(l[0]),penny(l[1]*l[2]))).join('')+
- (bill?(bill.extrasPrice?pairText('Finishing & preparation',bill.extrasPrice):'')+
+ (bill?(bill.extrasPrice?pairText('Wrapping, extras & labour',bill.extrasPrice):'')+
  (r.costs.deliver?pairText('Delivery',bill.delivery):'')+
  (r.costs.discount?pairText('Discount',-r.costs.discount):'')+
  (r.costs.tax?pairText('VAT ('+r.costs.vat+'%)',bill.vat):''):'')+
@@ -497,8 +499,8 @@ function renderQuote(){
  '<div class="qheading"><h3>Flowers & arrangements</h3><button type="button" class="link" onclick="addBouquet()">＋ Build bouquet</button></div>'+
  '<select id="pick" aria-label="Choose a saved arrangement" onchange="addProduct(this.value)"><option value="">＋ Add from price list</option>'+library.map((p,i)=>'<option value="'+i+'">'+esc(p[0])+' · '+cash(p[1])+'</option>').join('')+'</select>'+
  draft.items.map(itemUI).join('')+
- '<section class="qblock"><h3>Wrapping & extras</h3><p>'+(c.included?'Budget quote · materials and labour are included in the fixed price.':'Quantities cover the whole order. Paper prices are examples.')+'</p><div class="qchips">'+supplies.map((s,i)=>'<button type="button" onclick="addSupply('+i+')">＋ '+s[0]+' · '+cash(s[1])+'</button>').join('')+'<button type="button" onclick="addSupply(-1)">＋ Other cost</button></div>'+
- c.extras.map((e,i)=>'<div class="qextra">'+qName('Material','costs.extras.'+i+'.name',e.name)+qNum('Qty','costs.extras.'+i+'.qty',e.qty,.01)+qNum('Cost each (£)','costs.extras.'+i+'.cost',e.cost)+'<button type="button" class="remove" aria-label="Remove extra" onclick="swap(()=>draft.costs.extras.splice('+i+',1))">×</button></div>').join('')+'</section>'+
+ '<section class="qblock"><h3>Wrapping & extras</h3><p>'+(c.includedLabour!=null?'The original wrap and labour are included. Additions increase the customer total.':'Extras apply once per order. Prices shown below are costs before markup.')+'</p><div class="qchips">'+supplies.map((s,i)=>'<button type="button" onclick="addSupply('+i+')">＋ '+s[0]+' · '+cash(s[1])+'</button>').join('')+'<button type="button" onclick="addSupply(-1)">＋ Other cost</button></div>'+
+ c.extras.map((e,i)=>'<div class="qextra">'+qName('Material','costs.extras.'+i+'.name',e.name)+qNum('Qty','costs.extras.'+i+'.qty',e.qty,.01)+qNum('Cost each (£)','costs.extras.'+i+'.cost',e.cost)+'<button type="button" class="remove" aria-label="Remove extra" onclick="swap(()=>draft.costs.extras.splice('+i+',1))">×</button></div>'+(e.includedCost!=null?'<small>Up to '+cash(e.includedCost)+' included in the original price</small>':'')).join('')+'<div id="extraSummary" aria-live="polite"></div></section>'+
  '<section class="qblock"><h3>Time & pricing</h3><div class="qcols">'+qNum('Minutes for order','costs.minutes',c.minutes)+qNum('Hourly rate (£)','costs.rate',c.rate)+qNum('Markup (%)','costs.markup',c.markup)+qNum('Flower waste (%)','costs.waste',c.waste)+'</div><p id="explain"></p></section>'+
  '<section class="qblock"><h3>Collection or delivery</h3><div class="qmode"><button type="button" aria-pressed="'+!c.deliver+'" onclick="swap(()=>draft.costs.deliver=false)">Collection</button><button type="button" aria-pressed="'+c.deliver+'" onclick="swap(()=>draft.costs.deliver=true)">Delivery</button></div>'+
  (c.deliver?'<div class="qcols">'+qNum('Charge customer (£)','costs.fee',c.fee)+qNum('Your travel cost (£)','costs.travel',c.travel)+'</div><p>Added once per order. Travel costs reduce earnings.</p>':'')+
@@ -527,8 +529,9 @@ function validQuote(){
 function refreshQuote(){
  const c=draft.costs,b=compute(draft),ok=validQuote(),missing=draft.items.some(a=>!parts(a.recipe).length);
  b.lines.forEach((l,i)=>$('#sub'+i).textContent=(!parts(draft.items[i].recipe).length?'No recipe · No stock reserved':cash(l.stems)+' flower cost each · '+cash(l.unit)+' selling price × '+draft.items[i].qty+' = '+cash(l.amount)));
- $('#explain').textContent='A £10 cost sells for '+cash(10+c.markup/10)+' at this markup. Waste applies only to flowers.';
- $('#bill').innerHTML=showCustomer?'<small>Customer view</small><h3>'+esc(rows[who].name)+'</h3>'+breakdown(asRecord()):'<small>Private · Studio costs</small>'+pairText('Flowers',b.flowersCost)+pairText('Waste allowance',b.waste)+pairText('Wrapping & extras',b.materials)+pairText('Labour',b.labour)+pairText('Travel cost',c.deliver?c.travel:0)+pairText(missing?'Known costs':'Total cost',b.outlay)+'<hr>'+pairText('Arrangements',penny(b.lines.reduce((s,l)=>s+l.amount,0)))+pairText('Finishing & preparation',b.extrasPrice)+pairText('Delivery charge',b.delivery)+(c.discount?pairText('Discount',-c.discount):'')+(c.tax?pairText('VAT',b.vat):'')+'<div class="qtotal"><span>Customer total</span><strong>'+cash(b.gross)+'</strong></div><p class="earn '+(b.profit<0?'negative':'')+'">'+(missing?'Missing recipe · Check costs and stock manually.':(b.profit<0?'Estimated loss ':'Estimated profit ')+cash(Math.abs(b.profit))+' · '+b.margin.toFixed(1)+'% margin')+'</p>';
+ $('#extraSummary').textContent='Added to quote · '+cash(b.extrasPrice)+' including markup, before VAT';
+ $('#explain').textContent=(c.includedLabour!=null?cash(c.includedLabour)+' of labour already included. ':'')+'A £10 cost sells for '+cash(10+c.markup/10)+' at this markup. Waste applies only to flowers.';
+ $('#bill').innerHTML=showCustomer?'<small>Customer view</small><h3>'+esc(rows[who].name)+'</h3>'+breakdown(asRecord()):'<small>Private · Studio costs</small>'+pairText('Flowers',b.flowersCost)+pairText('Waste allowance',b.waste)+pairText('Wrapping & extras',b.materials)+pairText('Labour',b.labour)+pairText('Travel cost',c.deliver?c.travel:0)+pairText(missing?'Known costs':'Total cost',b.outlay)+'<hr>'+pairText('Arrangements',penny(b.lines.reduce((s,l)=>s+l.amount,0)))+pairText('Wrapping, extras & labour',b.extrasPrice)+pairText('Delivery charge',b.delivery)+(c.discount?pairText('Discount',-c.discount):'')+(c.tax?pairText('VAT',b.vat):'')+'<div class="qtotal"><span>Customer total</span><strong>'+cash(b.gross)+'</strong></div><p class="earn '+(b.profit<0?'negative':'')+'">'+(missing?'Missing recipe · Check costs and stock manually.':(b.profit<0?'Estimated loss ':'Estimated profit ')+cash(Math.abs(b.profit))+' · '+b.margin.toFixed(1)+'% margin')+'</p>';
  $('#qmobile').textContent='Review quote · '+cash(b.gross)+' ↓';
  $('#qform').classList.toggle('customerOnly',showCustomer);
  $('#toggleView').textContent=showCustomer?'Studio costs':'Customer view';
@@ -855,7 +858,7 @@ function budget(i){
 }
 function tally(){
  const val=k=>Math.max(0,+$('#z'+k).value),cap=Math.max(0,+$('#cap').value),ship=+$('#ship').value,fee=val('fee')*ship
- const c={...newCosts(),included:true,minutes:val('minutes'),deliver:!!ship,travel:val('travel'),fee,extras:[{name:'Wrap & ribbon',qty:1,cost:val('wrap')}]}
+ const c={...newCosts(),includedLabour:penny(val('minutes')*pricingDefaults.rate/60),minutes:val('minutes'),deliver:!!ship,travel:val('travel'),fee,extras:[{name:'Wrap & ribbon',qty:1,cost:val('wrap'),includedCost:val('wrap')}]}
  draft={items:[snapshot(['Bespoke hand-tie',1,penny(Math.max(0,cap-fee)),basket])],costs:c}
  const b=compute(draft),room=penny(b.profit-cap*val('margin')/100),left=Math.floor(room/(1+c.waste/100)*100+.00001)/100
  $('#numbers').innerHTML='<h1>'+cash(Math.abs(left))+'</h1><p>'+(left>=0?'left for stems':'over your stem budget')+' · '+val('margin')+'% margin target</p><div class="meter"><div style="width:'+Math.min(100,b.flowersCost/Math.max(.01,left+b.flowersCost)*100)+'%;background:'+(left<0?'#b15147':'#427662')+'"></div></div>'+
@@ -919,7 +922,7 @@ function redraw(){
  '<div class="person"><button onclick="chooseBuyer()"><span>'+ (i<0?'+':initials(buyer.name))+'</span><div><b>'+esc(buyer.name)+'</b><p>'+(i<0?'New or existing enquiry':day(buyer.date)+' · Change')+'</p></div></button>'+(i<0?'':'<button aria-label="Customer profile" onclick="show('+i+')">'+icon('clients')+'</button>')+'</div>'+
  '<div class="lines">'+(cart.items.map((a,k)=>'<div class="piece">'+photo(library.findIndex(p=>p[0]===a.name))+'<div><b>'+esc(a.name)+'</b><div class="stepper"><button aria-label="Decrease" onclick="changeQty('+k+',-1)">−</button>'+a.qty+'<button aria-label="Increase" onclick="changeQty('+k+',1)">+</button></div></div><b>'+cash(b.lines[k].amount)+'</b></div>').join('')||'<p>Tap a product to add it here.</p>')+'</div>'+
  '<div class="toggle"><button class="'+(!c.deliver?'sel':'')+'" onclick="cart.costs.deliver=false;redraw()">Collection</button><button class="'+(c.deliver?'sel':'')+'" onclick="cart.costs.deliver=true;redraw()">Delivery</button></div>'+
- pairText('Products',penny(b.subtotal-b.extrasPrice-b.delivery))+(b.extrasPrice?pairText('Preparation & extras',b.extrasPrice):'')+(c.deliver?pairText('Delivery',c.fee):'')+(c.discount?pairText('Discount',-c.discount):'')+(c.tax?pairText('VAT',b.vat):'')+'<div class="flex sum"><span>Total</span><b>'+cash(b.gross)+'</b></div>'+
+ pairText('Products',penny(b.subtotal-b.extrasPrice-b.delivery))+(b.extrasPrice?pairText('Wrapping, extras & labour',b.extrasPrice):'')+(c.deliver?pairText('Delivery',c.fee):'')+(c.discount?pairText('Discount',-c.discount):'')+(c.tax?pairText('VAT',b.vat):'')+'<div class="flex sum"><span>Total</span><b>'+cash(b.gross)+'</b></div>'+
  '<button class="cta wide" onclick="saveBasket()" '+(!n||b.gross<=0?'disabled':'')+'>'+(i<0?'Choose customer':'Save quote →')+'</button><button class="link extra" onclick="editCart()">Custom bouquet & costs</button>'
  $('#bag').textContent='View basket ('+n+')   ·   '+cash(b.gross)
 }
